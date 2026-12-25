@@ -4,7 +4,7 @@ Loads the plugin the way the Dify runtime does (manifest, provider and model
 YAML, Python classes), then runs offline checks. With MARTLLM_KEY_FILE set to a
 file holding an ull_ key, it also runs live checks: key validation (free),
 custom-model validation (free) and one streamed + one non-streamed chat with
-google/gemini-2.5-flash (a few tokens, well under $0.001).
+google/gemini-3.7-flash (a few tokens, well under $0.001).
 
     pip install "dify_plugin==0.10.2"
     python check_plugin.py                       # offline
@@ -41,10 +41,9 @@ llm = reg.get_model_instance("uberllm", ModelType.LLM)
 assert llm is not None, "LLM model class did not load"
 
 schemas = {m.model: m for m in llm.predefined_models()}
-assert len(schemas) == 20, f"expected 20 predefined models, got {len(schemas)}"
-gemini = schemas["google/gemini-2.5-flash"]
+assert len(schemas) == 11, f"expected 11 predefined models, got {len(schemas)}"
+gemini = schemas["google/gemini-3.7-flash"]
 assert ModelFeature.VISION in gemini.features and ModelFeature.MULTI_TOOL_CALL in gemini.features
-assert all(r.name != "temperature" or r.max == 1 for r in schemas["anthropic/claude-opus-5.5"].parameter_rules)
 
 body = '{"error":{"code":"%s","message":"m","type":"t"}}'
 assert isinstance(plain_error(401, body % "invalid_api_key"), InvokeAuthorizationError)
@@ -55,7 +54,7 @@ assert isinstance(plain_error(429, body % "rate_limited"), InvokeRateLimitError)
 assert isinstance(plain_error(503, body % "no_available_provider"), InvokeServerUnavailableError)
 assert str(plain_error(503, body % "no_available_provider")) == "m"
 assert isinstance(plain_error(400, "not json"), InvokeBadRequestError)
-print("offline: OK (plugin loads, 20 models, error messages)")
+print("offline: OK (plugin loads, 11 models, error messages)")
 
 
 # --- public model list (no key, free) -------------------------------------------
@@ -133,7 +132,7 @@ params = {"max_tokens": 256, "temperature": 0}
 
 def run(stream: bool) -> tuple[str, int, object]:
     # The SDK always yields chunks; a non-streamed call yields one with the full reply.
-    chunks = list(llm.invoke("google/gemini-2.5-flash", {"api_key": key}, msgs, dict(params), stream=stream, user="check"))
+    chunks = list(llm.invoke("google/gemini-3.7-flash", {"api_key": key}, msgs, dict(params), stream=stream, user="check"))
     text = "".join(c.delta.message.content or "" for c in chunks if isinstance(c.delta.message.content, str))
     assert text.strip(), f"empty reply (stream={stream})"
     return text.strip(), len(chunks), chunks[-1].delta.usage
@@ -145,7 +144,7 @@ for stream in (False, True):
     print(f"live: {kind} OK -> {text!r} in {n} chunk(s) ({usage.prompt_tokens}+{usage.completion_tokens} tokens)")
 
 try:
-    list(llm.invoke("google/gemini-2.5-flash", {"api_key": "ull_" + "0" * 43}, msgs, dict(params), stream=False))
+    list(llm.invoke("google/gemini-3.7-flash", {"api_key": "ull_" + "0" * 43}, msgs, dict(params), stream=False))
     raise AssertionError("a wrong key was accepted on chat")
 except InvokeAuthorizationError as e:
     assert "did not accept this API key" in str(e)

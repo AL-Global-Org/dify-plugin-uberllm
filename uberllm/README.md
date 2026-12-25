@@ -2,7 +2,7 @@
 
 > MartLLM was called UberLLM until November 2026. Same service, accounts and keys; the plugin id stays `uberllm/uberllm`, so installed copies update in place.
 
-**Author:** martllm · **Type:** model provider · **Source:** https://github.com/al-global-tech/dify-plugin-uberllm
+**Author:** martllm · **Type:** model provider · **Source:** https://github.com/AL-Global-Org/dify-plugin-uberllm
 
 MartLLM gives you hundreds of chat models (OpenAI, Anthropic, Google, DeepSeek, Qwen, Kimi, GLM, Grok and more) behind one API key, at list price or less. This plugin adds MartLLM as a model provider in Dify, so you can pick any of those models in your apps, chatflows, workflows and agents.
 
@@ -40,7 +40,7 @@ Dify checks that the name exists on MartLLM before saving. This check is free.
 
 ## Costs
 
-Each call is billed what the provider charged, with no MartLLM fee added. Dify does not show MartLLM prices, because they change with the market. See every call and its exact cost under **Dashboard → Activity** on martllm.com, and current prices at [martllm.com/pricing](https://martllm.com/pricing).
+Each call is billed the price of the offer that served it; MartLLM adds no fee on top of the price shown. Dify does not show MartLLM prices, because they change with the market. See every call and its exact cost under **Dashboard → Activity** on martllm.com, and current prices at [martllm.com/pricing](https://martllm.com/pricing).
 
 ## Connection requirements
 
@@ -66,5 +66,5 @@ MartLLM does not store your prompts or the models' answers. See [PRIVACY.md](PRI
 ## Support
 
 - Email: contact@martllm.com
-- Issues and source: https://github.com/al-global-tech/dify-plugin-uberllm
+- Issues and source: https://github.com/AL-Global-Org/dify-plugin-uberllm
 - Docs: [martllm.com/docs](https://martllm.com/docs)
