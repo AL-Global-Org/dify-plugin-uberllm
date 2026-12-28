@@ -2,13 +2,13 @@
 
 Loads the plugin the way the Dify runtime does (manifest, provider and model
 YAML, Python classes), then runs offline checks. With MARTLLM_KEY_FILE set to a
-file holding an ull_ key, it also runs live checks: key validation (free),
+file holding a MartLLM key, it also runs live checks: key validation (free),
 custom-model validation (free) and one streamed + one non-streamed chat with
 google/gemini-3.7-flash (a few tokens, well under $0.001).
 
     pip install "dify_plugin==0.10.2"
     python check_plugin.py                       # offline
-    MARTLLM_KEY_FILE=~/ull_key python check_plugin.py   # offline + live
+    MARTLLM_KEY_FILE=~/martllm_key python check_plugin.py   # offline + live
 """
 
 import os

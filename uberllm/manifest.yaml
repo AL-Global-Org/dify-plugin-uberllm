@@ -1,11 +1,11 @@
-version: 0.0.5
+version: 0.0.6
 type: plugin
 author: uberllm
 name: uberllm
 label:
   en_US: MartLLM
 description:
-  en_US: Use hundreds of chat models from OpenAI, Anthropic, Google, DeepSeek, Qwen and more in Dify with one MartLLM key, at list price or less.
+  en_US: Use hundreds of chat models from Google, DeepSeek, Qwen and more in Dify with one MartLLM key, at list price or less.
 icon: icon.svg
 resource:
   memory: 268435456

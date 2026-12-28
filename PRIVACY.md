@@ -22,7 +22,7 @@ Per the [MartLLM Privacy Policy](https://martllm.com/privacy):
 
 - MartLLM does not store your prompts or the models' answers, does not sell your data and does not use it to train models.
 - For billing, it keeps which model you called, how many tokens it used, what it cost, how long it took and when.
-- To answer a request, MartLLM sends it to a third-party model provider (such as OpenAI, Anthropic, Google or DeepSeek, directly or through a marketplace of providers). That provider receives what you sent and handles it under its own terms and privacy policy.
+- To answer a request, MartLLM sends it to a third-party model provider (such as Google or DeepSeek, directly or through a marketplace of providers). That provider receives what you sent and handles it under its own terms and privacy policy.
 
 ## Your choices
 
