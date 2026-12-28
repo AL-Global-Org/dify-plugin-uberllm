@@ -4,7 +4,7 @@
 
 **Author:** martllm · **Type:** model provider · **Source:** https://github.com/AL-Global-Org/dify-plugin-uberllm
 
-MartLLM gives you hundreds of chat models (OpenAI, Anthropic, Google, DeepSeek, Qwen, Kimi, GLM, Grok and more) behind one API key, at list price or less. This plugin adds MartLLM as a model provider in Dify, so you can pick any of those models in your apps, chatflows, workflows and agents.
+MartLLM gives you hundreds of chat models (Google, DeepSeek, Qwen, Kimi, GLM, Grok and more) behind one API key, at list price or less. This plugin adds MartLLM as a model provider in Dify, so you can pick any of those models in your apps, chatflows, workflows and agents.
 
 What works:
 
@@ -12,12 +12,12 @@ What works:
 - Tools (function calling) in agents and workflows
 - Pictures as input, on models that can read them
 - JSON replies, and replies that follow a JSON schema, on models that support them
-- 20 popular models ready to pick, plus any other chat model on MartLLM by its name
+- 11 popular models ready to pick, plus any other chat model on MartLLM by its name
 
 ## Setup
 
 1. Sign in at [martllm.com](https://martllm.com/?ref=agent:dify) and add credit under **Dashboard → Credits**. Calls are prepaid, and a new account starts at $0.
-2. Create an API key under [Dashboard → API keys](https://martllm.com/signup?ref=agent:dify&next=/dashboard/keys). It starts with `ull_` and is shown once, so copy it.
+2. Create an API key under [Dashboard → API keys](https://martllm.com/signup?ref=agent:dify&next=/dashboard/keys). It starts with `mart_` (keys made before 17 December 2026 start with `ull_` and keep working) and is shown once, so copy it.
 3. In Dify, open **Settings → Model Provider**, find **MartLLM** and click **Setup**.
 4. Paste the key and save. Dify checks the key by reading your balance, which costs nothing.
 
@@ -30,7 +30,7 @@ To use a model that is not in the list, click **Add Model** on the MartLLM card 
 | Field | What to enter |
 | --- | --- |
 | Model name | The exact name from [martllm.com/models](https://martllm.com/models), for example `qwen/qwen3-coder` |
-| API key | Your `ull_` key |
+| API key | Your MartLLM key |
 | Context size (tokens) | The context length shown on the model's page |
 | Longest reply (tokens) | The most the model may write in one reply |
 | Can it read pictures? | Yes if the model's page lists image input |

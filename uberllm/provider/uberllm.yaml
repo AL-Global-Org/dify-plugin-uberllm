@@ -2,7 +2,7 @@ provider: uberllm
 label:
   en_US: MartLLM
 description:
-  en_US: Hundreds of chat models from OpenAI, Anthropic, Google, DeepSeek, Qwen and more with one MartLLM key, at list price or less.
+  en_US: Hundreds of chat models from Google, DeepSeek, Qwen and more with one MartLLM key, at list price or less.
 icon_small:
   en_US: icon.svg
 icon_large:
@@ -26,7 +26,7 @@ provider_credential_schema:
       type: secret-input
       required: true
       placeholder:
-        en_US: Paste your MartLLM key (starts with ull_)
+        en_US: Paste your MartLLM key (starts with mart_ or ull_)
 model_credential_schema:
   model:
     label:
@@ -40,7 +40,7 @@ model_credential_schema:
       type: secret-input
       required: true
       placeholder:
-        en_US: Paste your MartLLM key (starts with ull_)
+        en_US: Paste your MartLLM key (starts with mart_ or ull_)
     - variable: context_size
       label:
         en_US: Context size (tokens)
